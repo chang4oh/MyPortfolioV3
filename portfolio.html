@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chang Oh</title>
+    <link href="styles.css" rel="stylesheet" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+    <!--
+<nav class="nav">
+  <a href="#" class="nav-logo" data-page="home">Chang Oh</a>
+  <div class="nav-links">
+    <a href="#" class="nav-link" data-page="home">Home</a>
+    <a href="#" class="nav-link" data-page="portfolio">Portfolio</a>
+    <a href="#" class="nav-link" data-page="resume">Resume</a>
+    <a href="#" class="nav-link" data-page="contact">Contact</a>
+  </div>
+</nav>
+-->
+    <!-- Home Page -->
+    <div class="content page active" id="home">
+      <div class="hero">
+        <h1>Chang Oh</h1>
+        <h2>Web Developer & Creative Technologist</h2>
+        <p class="about">
+          I build engaging digital experiences that blend art and technology.
+          With expertise in interactive web development, I create elegant
+          solutions that captivate users and solve complex problems.
+        </p>
+        <div class="links">
+          <a href="#" class="button" data-page="portfolio"
+            ><i class="fas fa-code"></i> Portfolio</a
+          >
+          <a href="#" class="button" data-page="resume"
+            ><i class="fas fa-file-alt"></i> Resume</a
+          >
+          <a href="#" class="button" data-page="contact"
+            ><i class="fas fa-envelope"></i> Contact</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Portfolio Page -->
+    <div class="content page" id="portfolio">
+      <div class="hero">
+        <h1>Portfolio</h1>
+        <h2>Selected Projects</h2>
+
+        <div class="portfolio-grid">
+          <!-- Wardrobe Assistant AI -->
+          <div class="portfolio-item">
+            <a href="https://github.com/MohammedNabil99/Wardrobe-Assistant">
+              <div class="portfolio-img">
+                <!-- Wardrobe icon -->
+              </div>
+            </a>
+            <div class="portfolio-content">
+              <h3 class="portfolio-title">Wardrobe Assistant AI</h3>
+              <p class="portfolio-desc">
+                Developed the Wardrobe Assistant AI, a web application that
+                streamlines your morning routine by recommending daily clothing
+                combinations using OpenAI for outfit suggestions, Supabase for
+                managing user-uploaded items, and Stripe API for subscription
+                management.
+              </p>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">OpenAI</span>
+                <span class="portfolio-tag">Supabase</span>
+                <span class="portfolio-tag">Stripe API</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Animated Portfolio -->
+          <div class="portfolio-item">
+            <a href="https://github.com/chang4oh/Portfolio">
+              <div class="portfolio-img">
+                <!-- 3D Portfolio icon -->
+              </div>
+            </a>
+            <div class="portfolio-content">
+              <h3 class="portfolio-title">3D Animated Portfolio</h3>
+              <p class="portfolio-desc">
+                Developed a modern web portfolio with a 3D animated scene
+                featuring interactive elements like a fox's island and plane,
+                and integrated EmailJS for collaboration requests.
+              </p>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">Three.js</span>
+                <span class="portfolio-tag">EmailJS</span>
+                <span class="portfolio-tag">WebGL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Complaint Categorizer -->
+          <div class="portfolio-item">
+            <a href="https://github.com/Anvesh8712/complaint-categoriser">
+
+            <div class="portfolio-img">
+              <!-- Complaint icon -->
+            </div>
+            </a>
+            <div class="portfolio-content">
+              <h3 class="portfolio-title">AI Complaint Categorizer</h3>
+              <p class="portfolio-desc">
+                Developed the AI Complaint Categorizer for a hackathon,
+                utilizing a RAG pipeline to categorize customer complaints.
+                Integrated vector embeddings with Pinecone, employed OpenAI for
+                AI-driven analysis, and used Hugging Face for image text
+                recognition, securing 4th place among over 100 entries.
+              </p>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">OpenAI</span>
+                <span class="portfolio-tag">Pinecone</span>
+                <span class="portfolio-tag">Hugging Face</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cognitive Cards -->
+          <div class="portfolio-item">
+            <a href="https://github.com/Farbubby/cognitive-cards">
+
+            <div class="portfolio-img">
+              <!-- Flashcard icon -->
+            </div>
+            </a>
+            <div class="portfolio-content">
+              <h3 class="portfolio-title">Cognitive Cards</h3>
+              <p class="portfolio-desc">
+                Developed an advanced flashcard application, Cognitive Cards,
+                utilizing OpenAI for AI-driven virtual assistance and prompt
+                engineering to personalize learning. Integrated Supabase to
+                manage and store flashcards efficiently and employed Stripe API
+                for seamless subscription management and billing.
+              </p>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">OpenAI</span>
+                <span class="portfolio-tag">Supabase</span>
+                <span class="portfolio-tag">Stripe API</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resume Page -->
+    <div class="content page" id="resume">
+      <div class="hero">
+        <h1>Resume</h1>
+        <h2>Experience & Skills</h2>
+
+        <div class="resume-container">
+          <!-- Experience Section -->
+          <div class="resume-section">
+            <h3 class="resume-header">Experience</h3>
+
+            <div class="resume-item">
+              <h4 class="resume-title">HyFlex Navigator</h4>
+              <p class="resume-subtitle">Austin Community College</p>
+              <p class="resume-date">Sept 2024 - Present</p>
+              <p class="resume-desc">
+                Assisted faculty with technology setup and managed in-person and
+                online learning via Zoom and Google Meet during HyFlex teaching
+                sessions. Developed tailored support plans in collaboration with
+                faculty for customized technology support strategies. Provided
+                real-time troubleshooting and problem-solving for classroom
+                technology during live sessions.
+              </p>
+            </div>
+
+            <div class="resume-item">
+              <h4 class="resume-title">ACM Machine Learning - Co-founder</h4>
+              <p class="resume-subtitle">Austin Community College</p>
+              <p class="resume-date">Jan 2024 - Present</p>
+              <p class="resume-desc">
+                Co-founded and expanded the club membership, driving a 50%
+                increase in membership within the first three months. Led weekly
+                sessions, fostering a collaborative learning environment and
+                promoting leadership skills. Managed club operations, including
+                scheduling, and led the creation of comprehensive ML
+                documentation to streamline processes and improve knowledge
+                sharing.
+              </p>
+            </div>
+
+            <div class="resume-item">
+              <h4 class="resume-title">Software Engineering Fellow</h4>
+              <p class="resume-subtitle">Headstarter AI</p>
+              <p class="resume-date">Jul 2024 – Sept 2024</p>
+              <p class="resume-desc">
+                Built and deployed 8 software projects in 7 weeks using React
+                JS, Next.js, Firebase, Clerk, and Vercel, following agile and
+                CI/CD practices. Collaborated on developing an interactive
+                customer support agent with a custom RAG pipeline using OpenAI
+                and Pinecone. Developed a portfolio website with HTML and CSS,
+                attracting 60+ unique visitors in the first month.
+              </p>
+            </div>
+
+            <div class="resume-item">
+              <h4 class="resume-title">Develop with Dell</h4>
+              <p class="resume-subtitle">Dell Technologies</p>
+              <p class="resume-date">May 2024 - Jul 2024</p>
+              <p class="resume-desc">
+                Enhanced communication skills by engaging in over 60 Rainmakers
+                tech support roleplay sessions. Participated in 8 hours of
+                professional development focusing on brand building and
+                corporate culture. Completed 30 hours of on-demand learning in
+                networking and technical support.
+              </p>
+            </div>
+
+            <div class="resume-item">
+              <h4 class="resume-title">Excel with Dell</h4>
+              <p class="resume-subtitle">Dell Technologies</p>
+              <p class="resume-date">Jan 2024 - Apr 2024</p>
+              <p class="resume-desc">
+                Collaborated with a group of six peers to establish and pursue
+                personal career goals. Expanded professional network by engaging
+                with 24 Dell experts, enriching knowledge on effective teamwork
+                and time management. Acquired foundational knowledge in AI and
+                software engineering to strategically align career objectives.
+              </p>
+            </div>
+          </div>
+
+          <!-- Education Section -->
+          <div class="resume-section">
+            <h3 class="resume-header">Education</h3>
+
+            <div class="resume-item">
+              <h4 class="resume-title">
+                Bachelor of Applied Science, Software Development
+              </h4>
+              <p class="resume-subtitle">Austin Community College</p>
+              <p class="resume-date">Expected Graduation: May 2025</p>
+            </div>
+
+            <div class="resume-item">
+              <h4 class="resume-title">
+                Postgraduate Program, Artificial Intelligence & Machine
+                Learning: Business Applications
+              </h4>
+              <p class="resume-subtitle">The University of Texas at Austin</p>
+              <p class="resume-date">Sept 2024</p>
+            </div>
+          </div>
+
+          <div class="resume-section">
+            <h3 class="resume-header">Skills</h3>
+
+            <div class="skills-container">
+              <span class="skill">TensorFlow</span>
+              <span class="skill">Langchain</span>
+              <span class="skill">FastAPI</span>
+              <span class="skill">Python</span>
+              <span class="skill">JavaScript</span>
+              <span class="skill">React</span>
+              <span class="skill">Node.js</span>
+              <span class="skill">HTML5/CSS3</span>
+              <span class="skill">WebGL</span>
+              <span class="skill">Three.js</span>
+              <span class="skill">Responsive Design</span>
+              <span class="skill">UI/UX</span>
+              <span class="skill">Git</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="links">
+          <a href="#" class="button"
+            ><i class="fas fa-download"></i> Download Resume</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div class="content page" id="contact">
+      <div class="hero">
+        <h1>Contact</h1>
+        <h2>Get In Touch</h2>
+
+        <div class="contact-form">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" id="name" class="form-input" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" id="email" class="form-input" required />
+            </div>
+
+            <div class="form-group">
+              <label for="subject" class="form-label">Subject</label>
+              <input type="text" id="subject" class="form-input" required />
+            </div>
+
+            <div class="form-group">
+              <label for="message" class="form-label">Message</label>
+              <textarea id="message" class="form-textarea" required></textarea>
+            </div>
+
+            <button type="submit" class="button">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+        <!--
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-envelope contact-icon"></i>
+        <span>hello@changoh.com</span>
+      </div>
+      
+      <div class="contact-item">
+        <i class="fas fa-phone contact-icon"></i>
+        <span>+1 (555) 123-4567</span>
+      </div>
+      
+      <div class="contact-item">
+        <i class="fas fa-map-marker-alt contact-icon"></i>
+        <span>San Francisco, CA</span>
+      </div>
+    </div>
+-->
+      </div>
+    </div>
+
+    <div class="footer">© 2025 Chang Oh. All rights reserved.</div>
+
+    <script>
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        init();
+      });
+
+      const mouse = {
+        x: undefined,
+        y: undefined,
+        radius: 120,
+      };
+
+      window.addEventListener("mousemove", (event) => {
+        mouse.x = event.x;
+        mouse.y = event.y;
+      });
+
+      window.addEventListener("touchmove", (event) => {
+        mouse.x = event.touches[0].clientX;
+        mouse.y = event.touches[0].clientY;
+      });
+
+      window.addEventListener("mouseout", () => {
+        mouse.x = undefined;
+        mouse.y = undefined;
+      });
+
+      window.addEventListener("touchend", () => {
+        mouse.x = undefined;
+        mouse.y = undefined;
+      });
+
+      class Particle {
+        constructor(x, y, dx, dy, size, color) {
+          this.x = x;
+          this.y = y;
+          this.dx = dx;
+          this.dy = dy;
+          this.size = size;
+          this.baseSize = size;
+          this.color = color;
+          this.density = Math.random() * 30 + 1;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.fill();
+        }
+
+        update() {
+          // Move
+          this.x += this.dx;
+          this.y += this.dy;
+
+          // Bounce on edges
+          if (this.x + this.size > canvas.width || this.x - this.size < 0) {
+            this.dx = -this.dx;
+          }
+          if (this.y + this.size > canvas.height || this.y - this.size < 0) {
+            this.dy = -this.dy;
+          }
+
+          // Interactivity
+          if (mouse.x !== undefined && mouse.y !== undefined) {
+            const dxMouse = this.x - mouse.x;
+            const dyMouse = this.y - mouse.y;
+            const distance = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+
+            if (distance < mouse.radius) {
+              // Move particle away
+              const angle = Math.atan2(dyMouse, dxMouse);
+              const force = (mouse.radius - distance) / mouse.radius;
+              const moveX = Math.cos(angle) * force * 5;
+              const moveY = Math.sin(angle) * force * 5;
+
+              this.x += moveX;
+              this.y += moveY;
+
+              // Increase size when close to mouse
+              this.size = Math.min(this.baseSize * 4, this.size + 1);
+            } else {
+              // Return to original size
+              this.size = Math.max(this.baseSize, this.size - 0.2);
+            }
+          }
+
+          this.draw();
+        }
+      }
+
+      let particles = [];
+      const particleColors = [
+        "rgba(255, 107, 107, 0.8)", // Red
+        "rgba(78, 205, 196, 0.8)", // Teal
+        "rgba(255, 180, 0, 0.8)", // Yellow
+        "rgba(149, 175, 192, 0.8)", // Light blue
+      ];
+
+      function init() {
+        particles = [];
+        const numberOfParticles = Math.min(
+          150,
+          Math.floor((canvas.width * canvas.height) / 10000)
+        );
+
+        for (let i = 0; i < numberOfParticles; i++) {
+          const size = Math.random() * 3 + 1;
+          const x = Math.random() * (canvas.width - size * 2) + size;
+          const y = Math.random() * (canvas.height - size * 2) + size;
+          const dx = (Math.random() - 0.5) * 2;
+          const dy = (Math.random() - 0.5) * 2;
+          const color =
+            particleColors[Math.floor(Math.random() * particleColors.length)];
+
+          particles.push(new Particle(x, y, dx, dy, size, color));
+        }
+      }
+
+      function connectParticles() {
+        for (let a = 0; a < particles.length; a++) {
+          for (let b = a + 1; b < particles.length; b++) {
+            const dx = particles[a].x - particles[b].x;
+            const dy = particles[a].y - particles[b].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 150) {
+              const opacity = 1 - distance / 150;
+              ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(particles[a].x, particles[a].y);
+              ctx.lineTo(particles[b].x, particles[b].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+        ctx.fillStyle = "rgba(15, 15, 15, 0.2)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((particle) => particle.update());
+        connectParticles();
+      }
+
+      // Page navigation
+      const navLinks = document.querySelectorAll(
+        ".nav-link, .button[data-page]"
+      );
+      const pages = document.querySelectorAll(".page");
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetPage = link.getAttribute("data-page");
+
+          // Update active page
+          pages.forEach((page) => {
+            page.classList.remove("active");
+          });
+          document.getElementById(targetPage).classList.add("active");
+
+          // Update active nav link
+          navLinks.forEach((navLink) => {
+            navLink.classList.remove("active");
+            if (navLink.getAttribute("data-page") === targetPage) {
+              navLink.classList.add("active");
+            }
+          });
+
+          // Scroll to top
+          window.scrollTo(0, 0);
+        });
+      });
+
+      // Handle form submission
+      const contactForm = document.getElementById("contactForm");
+      if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          alert(
+            "Thank you for your message! This is a demo form, so no message has been sent."
+          );
+          contactForm.reset();
+        });
+      }
+
+      // Start the animation
+      init();
+      animate();
+
+      // Add some automatic particle generation every few seconds
+      setInterval(() => {
+        if (particles.length < 200) {
+          const size = Math.random() * 3 + 1;
+          const x = Math.random() * (canvas.width - size * 2) + size;
+          const y = Math.random() * (canvas.height - size * 2) + size;
+          const dx = (Math.random() - 0.5) * 2;
+          const dy = (Math.random() - 0.5) * 2;
+          const color =
+            particleColors[Math.floor(Math.random() * particleColors.length)];
+
+          particles.push(new Particle(x, y, dx, dy, size, color));
+        }
+      }, 3000);
+    </script>
+  </body>
+</html>
