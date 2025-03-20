@@ -13,19 +13,6 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"
       rel="stylesheet"
     />
-        <!-- for email.js -->
-    <script src="index.js"></script>
-    <script
-      type="text/javascript"
-      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"
-    ></script>
-    <script type="text/javascript">
-      (function () {
-        emailjs.init("iXQpAdWsM7rq18sj3");
-      })();
-    </script>
-        <!-- END -->
-
   </head>
   <body>
     <!-- Custom Cursor -->
@@ -350,6 +337,16 @@
       </button>
     </div>
 
+    <!-- Move scripts to end of body -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+      (function() {
+        emailjs.init("iXQpAdWsM7rq18sj3");
+      })();
+    </script>
+    <script src="index.js"></script>
+    
+    <!-- Your existing script -->
     <script>
       const canvas = document.getElementById("canvas");
       const ctx = canvas.getContext("2d");
