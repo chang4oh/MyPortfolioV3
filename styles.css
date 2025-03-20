@@ -10,6 +10,7 @@ body {
   overflow-x: hidden;
   background: #0f0f0f;
   color: #ffffff;
+  cursor: none; /* Hide default cursor */
 }
 
 canvas {
@@ -34,14 +35,16 @@ canvas {
 }
 
 .hero {
-  backdrop-filter: blur(3px);
-  background-color: rgba(15, 15, 15, 0.5);
+  backdrop-filter: blur(10px);
+  background-color: rgba(15, 15, 15, 0.7);
   padding: 2rem;
   border-radius: 10px;
   max-width: 800px;
   width: 100%;
   transform: translateY(0);
   transition: transform 0.5s ease, box-shadow 0.5s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
 
 .hero:hover {
@@ -83,6 +86,30 @@ h2 {
   text-decoration: none;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: 0.5s;
+  z-index: -1;
+}
+
+.button:hover::before {
+  left: 100%;
 }
 
 .button:hover {
@@ -162,12 +189,14 @@ h2 {
 .page {
   display: none;
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 /* make it flex so page stays center */
 .page.active {
   display: flex;
   opacity: 1;
+  transform: translateY(0);
 }
 
 /* Portfolio */
@@ -182,12 +211,14 @@ h2 {
   background-color: rgba(30, 30, 30, 0.7);
   border-radius: 10px;
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .portfolio-item:hover {
-  transform: translateY(-10px);
+  transform: translateY(-10px) scale(1.02);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .portfolio-img {
@@ -199,6 +230,18 @@ h2 {
   align-items: center;
   color: #aaa;
   font-size: 1.5rem;
+  overflow: hidden;
+}
+
+.portfolio-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.portfolio-img:hover img {
+  transform: scale(1.05);
 }
 
 .portfolio-content {
@@ -291,13 +334,11 @@ h2 {
   font-size: 0.9rem;
 }
 
-/* Contact Form 
-have margin:auto so that contact form is in center
-*/
+/* Contact Form Styles */
 .contact-form {
   max-width: 600px;
   width: 100%;
-  margin: auto;
+  margin: 0 auto;
 }
 
 .form-group {
@@ -308,31 +349,55 @@ have margin:auto so that contact form is in center
 .form-label {
   display: block;
   margin-bottom: 0.5rem;
-  color: #ccc;
+  color: #4ecdc4;
+  font-weight: bold;
 }
 
 .form-input,
 .form-textarea {
   width: 100%;
   padding: 0.8rem;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 5px;
+  border: 2px solid rgba(78, 205, 196, 0.2);
+  border-radius: 8px;
+  background-color: rgba(30, 30, 30, 0.7);
   color: white;
-  font-family: "Montserrat", sans-serif;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
 }
 
 .form-input:focus,
 .form-textarea:focus {
   outline: none;
   border-color: #4ecdc4;
-  box-shadow: 0 0 5px rgba(78, 205, 196, 0.5);
 }
 
 .form-textarea {
   min-height: 150px;
   resize: vertical;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  border: none;
+  border-radius: 30px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 .contact-info {
@@ -370,4 +435,187 @@ have margin:auto so that contact form is in center
   .nav-links {
     gap: 1rem;
   }
+}
+
+/* Side Navigation */
+.side-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  pointer-events: none;
+  z-index: 100;
+  padding: 0 20px;
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 101;
+}
+
+.nav-btn.prev {
+  left: 20px;
+  transform: translateY(-50%);
+}
+
+.nav-btn.next {
+  right: 20px;
+  transform: translateY(-50%);
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Add hover effect for the entire side */
+.side-nav::before,
+.side-nav::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.side-nav::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.1), transparent);
+}
+
+.side-nav::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.1), transparent);
+}
+
+.side-nav:hover::before,
+.side-nav:hover::after {
+  opacity: 1;
+}
+
+/* Custom Cursor */
+.cursor {
+  width: 8px;
+  height: 8px;
+  background: #4ecdc4;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  box-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+}
+
+.cursor-follower {
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 107, 107, 0.2);
+  border: 2px solid #ff6b6b;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  box-shadow: 0 0 15px rgba(255, 107, 107, 0.3);
+}
+
+/* Cursor click effect */
+.cursor.clicking {
+  transform: translate(-50%, -50%) scale(0.5);
+  background: #ff6b6b;
+  box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+}
+
+.cursor-follower.clicking {
+  transform: translate(-50%, -50%) scale(1.2);
+  border-color: #4ecdc4;
+  background: rgba(78, 205, 196, 0.2);
+  box-shadow: 0 0 20px rgba(78, 205, 196, 0.4);
+}
+
+/* Interactive elements cursor effect */
+a:hover ~ .cursor,
+button:hover ~ .cursor,
+input:hover ~ .cursor,
+textarea:hover ~ .cursor,
+[role="button"]:hover ~ .cursor,
+.portfolio-img:hover ~ .cursor,
+.portfolio-item:hover ~ .cursor {
+  transform: translate(-50%, -50%) scale(1.5);
+  background: #ff6b6b;
+  box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+}
+
+a:hover ~ .cursor-follower,
+button:hover ~ .cursor-follower,
+input:hover ~ .cursor-follower,
+textarea:hover ~ .cursor-follower,
+[role="button"]:hover ~ .cursor-follower,
+.portfolio-img:hover ~ .cursor-follower,
+.portfolio-item:hover ~ .cursor-follower {
+  transform: translate(-50%, -50%) scale(1.5);
+  border-color: #4ecdc4;
+  background: rgba(78, 205, 196, 0.2);
+  box-shadow: 0 0 25px rgba(78, 205, 196, 0.4);
+}
+
+/* Hide default cursor on all interactive elements */
+a, button, input, textarea, [role="button"], .portfolio-img, .portfolio-item {
+  cursor: none !important;
+}
+
+/* Ensure cursor is hidden on the entire page */
+html, body {
+  cursor: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .nav-btn.prev {
+    left: 10px;
+  }
+
+  .nav-btn.next {
+    right: 10px;
+  }
+}
+
+/* Add scroll progress indicator */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, #ff6b6b, #4ecdc4);
+  transform-origin: 0%;
+  z-index: 1000;
 }
